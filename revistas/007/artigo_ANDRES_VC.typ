@@ -30,12 +30,12 @@ facilidade noutros formalismos.
 
 Antes de introducir toda a estrutura simpléctica vexamos unhas definicións:
 
-Chamémoslle $M$ ao noso espazo de fases, onde $z=(q,p)$ é un punto deste espazo e
-as súas velocidades serán vectores do espazo tanxente $T_z M$.
+Chamémoslle $M$ ao noso espazo de fases, onde $z=(q,p)$ é un punto deste espazo
+e as súas velocidades serán vectores do espazo tanxente $T_z M$.
 
 Consideremos un punto $z =(q_(0),p_(0))$ e unha curva parametrizada
 $gamma(epsilon)$ tal que $gamma(0) = z$. Ao derivar respecto do seu parámetro
-obtés a rapidez de cambio:
+obtés a rapidez de cambio
 
 $ v = lr(frac(d gamma, d epsilon) bar.v)_(epsilon = 0) in T_(z)M. $
 
@@ -44,21 +44,24 @@ proxección no eixe $q$. Do mesmo xeito sucede con $p$. Podemos ver $d q$ e $d
 p$ como aplicacións sobre os vectores de $T_(z)M$ que devolven as súas
 proxeccións:
 
-
 $
     d q_(z)(v) & = v_(q), \
     d p_(z)(v) & = v_(p), \
-    v = v_(q)  & frac(partial, partial q) + v_(p) frac(partial, partial p)
+    v  = v_(q) &
+        frac(partial, partial q)
+        +
+        v_(p) frac(partial, partial p)
 $
 
 Así, temos que os $frac(partial, partial q), frac(partial, partial p)$ son unha
 base e os $d q$, $d p$ forman a súa base dual.
 
 Por outra banda, sabemos que un campo vectorial $X$, asigna a cada punto do
-espazo un vector $X(z) in T_(z)M$ tal que:
+espazo un vector $X(z) in T_(z)M$ tal que
 
-$ X(z) = lr(frac(d Phi_(epsilon), d epsilon) bar.v)_(epsilon = 0) $
-
+$
+    X(z) = lr(frac(d Phi_(epsilon), d epsilon) bar.v)_(epsilon = 0).
+$
 
 Por último, unha _forma diferencial de grao n_ é unha aplicación que recibe $n$
 vectores tanxentes e devolve un escalar, é lineal en cada termo e
@@ -69,7 +72,9 @@ antisimétrica. Por exemplo $d q$ e $d p$ son formas diferenciais de grao 1.
 A _forma simpléctica_ dálle a estrutura simpléctica ao espazo no que está. É
 unha forma diferencial de grao 2:
 
-$ omega_(z)(u,v) = u_(q) v_(p) - u_(p) v_(q) $
+$
+    omega_(z)(u,v) = u_(q) v_(p) - u_(p) v_(q).
+$
 
 Calquera que vise un pouco de Mecánica III ou Cuántica xa estará pensando en
 corchetes de Poisson ou en conmutadores.
@@ -119,7 +124,7 @@ chégase a $X_(G) =(1,0)$ e quédannos as ecuacións
 $
     frac(d q, d epsilon)= 1
     quad "e" quad
-    frac(d p, d epsilon)= 0
+    frac(d p, d epsilon)= 0.
 $
 
 $
@@ -130,10 +135,16 @@ $
 momento $p$.
 
 Se quixésemos (e queremos) calcular canto cambia outra función do espazo de
-fases cando variamos $epsilon$, aplicamos a regra da cadea:
+fases cando variamos $epsilon$, aplicamos a regra da cadea
 
 $
-    frac(d F, d epsilon) = frac(partial F, partial q) frac(partial q, partial epsilon) + frac(partial F, partial p) frac(partial p, partial epsilon)
+    frac(d F, d epsilon)
+    =
+    frac(partial F, partial q)
+    frac(partial q, partial epsilon)
+    +
+    frac(partial F, partial p)
+    frac(partial p, partial epsilon).
 $
 
 Identificando coa ecuación @ec:curva-campo e usando
@@ -141,7 +152,7 @@ Identificando coa ecuación @ec:curva-campo e usando
 $
     A = frac(partial G, partial p)
     quad "e" quad
-    B = - frac(partial G, partial q)
+    B = - frac(partial G, partial q),
 $
 
 chegamos a que
@@ -152,7 +163,13 @@ $
 $
 
 $
-    frac(d F, d epsilon) = frac(partial F, partial q) frac(partial G, partial p) - frac(partial F, partial p) frac(partial G, partial q) = {F,G }
+    frac(d F, d epsilon)
+    =
+    frac(partial F, partial q)
+    frac(partial G, partial p)
+    -
+    frac(partial F, partial p)
+    frac(partial G, partial q) = {F,G}.
 $
 
 Isto dá moitos resultados interesantes. Se
@@ -189,7 +206,13 @@ Hamiltoniano non depende de $q$, estas traslacións non cambian o seu valor.
 Entón,
 
 $
-    {H,p }= frac(partial H, partial q)= 0 quad arrow.r.double.long quad frac(d p, d t)= 0 .
+    {H,p}
+    =
+    frac(partial H, partial q)
+    =
+    0 quad arrow.r.double.long quad frac(d p, d t)
+    =
+    0.
 $
 
 Acabamos de relacionar a invariancia baixo traslacións coa conservación do
@@ -209,7 +232,7 @@ permanecen constantes durante a súa evolución.
 
 A área que aparece na forma simpléctica ten máis importancia da que podería
 parecer. Para comezar, é unha área _orientada_: se intercambiamos a orde dos
-vectores, o paralelogramo segue sendo o mesmo, pero cambia o signo:
+vectores, o paralelogramo segue sendo o mesmo, pero cambia o signo,
 
 $
     omega_(z)(u,v)= - omega_(z)(v,u).
@@ -236,7 +259,7 @@ Imaxinemos agora que preparamos moitas veces un experimento, con pequenas
 diferenzas na posición e no momento iniciais. No espazo de fases, esas
 preparacións forman unha nube de puntos que ocupa unha rexión $S_(0)$. Cada
 punto segue a súa propia traxectoria. A nube pode estirarse, inclinarse ou
-adquirir formas complicadas, pero a súa área consérvase:
+adquirir formas complicadas, pero a súa área consérvase,
 
 $
     cal(A)(S_(t))= cal(A)(S_(0)).
@@ -278,12 +301,12 @@ As ferramentas que empregamos para estudar transformacións e simetrías clásic
 reaparecen na descrición cuántica.
 
 Outro exemplo sorprendente é a dualidade T en teoría de cordas. Pode
-interpretarse como unha transformación canónica no espazo de fases dunha corda:
+interpretarse como unha transformación canónica no espazo de fases dunha corda,
 
 $
     P                     = 1/(2 pi alpha') partial_sigma tilde(X, size: #130%),
     quad
-    tilde(P, size: #130%) = 1/(2 pi alpha') partial_sigma       X
+    tilde(P, size: #130%) = 1/(2 pi alpha') partial_sigma       X.
 $
 
 Esta transformación preserva a estrutura simpléctica e relaciona dúas
