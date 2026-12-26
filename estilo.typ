@@ -843,6 +843,7 @@
 
     // Activamos o estilo para os artigos (corpo) e mostrámolos
     {
+        // :FACER: por algún motivo da erro se temos ("...") e non ("...",) [a coma]
         for artigo in datos.artigos { include(artigo) }
     }
 
