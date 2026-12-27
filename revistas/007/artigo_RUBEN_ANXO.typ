@@ -57,12 +57,13 @@ de aire arredor da á dun avión.
 #figure(
   grid(
     columns: 2,
+    column-gutter: 1em,
     image(
-      width: 90%,
+      width: 100%,
       "/revistas/007/imaxes/RUBEN_ANXO_Navier.jpg"
     ),
     image(
-      width: 90%,
+      width: 100%,
       "/revistas/007/imaxes/RUBEN_ANXO_Stokes.jpg"
     ),
   ),
@@ -183,6 +184,18 @@ desenvolver unha singularidade en tempo finito en presenza dunha forza
 externa moi particular @openai2026. Segundo a información publicada, o 
 traballo consta dun manuscrito dunhas 166 páxinas, sen ningún autor 
 humano, e dun repositorio cunha formalización en Lean.
+
+#figure(
+  image(
+    width: 100%,
+    "/revistas/007/imaxes/RUBEN_ANXO_Solucion.jpg"
+  ),
+  caption: [
+    Gráfico da presunta solución: Un vórtice que aumenta a sua 
+    velocidade de rotación hasta infinito. A cor laranxa indica unha 
+    maior velocidade angular.
+  ]
+) <fig:placeholder>
 	
 A imaxe cualitativa é atractiva: un vórtice que xira, concéntrase nas 
 direccións transversais ao eixo de rotación e alóngase nas direccións do 
@@ -190,18 +203,6 @@ eixo, "espaguetizándose". A rexión central encóllese mentres a
 velocidade crece, a forza externa deséñase de tal modo que permanece 
 regular e as ecuacións satisfanse. 
  
-#figure(
-  image(
-    width: 75%,
-    "/revistas/007/imaxes/RUBEN_ANXO_Solucion.jpg"
-  ),
-  caption: [
-    Gráfico da presunta solución: Un vórtice que aumenta a sua 
-    velocidade de rotación hasta infinito. A cor laranxa indica unha 
-    maior velocidade angular
-  ]
-) <fig:placeholder>
-
 De ser correcto o resultado, o modelo de OpenAI habería atopado un 
 contraexemplo lexítimo segúndo o texto de Fefferman. Porén, non 
 serviría para os enunciados (A,B), xa que a proposta necesita da 
@@ -253,8 +254,8 @@ e transmitir os resultados que se obteñan.
 
 == Significa todo isto que a investigación científica ten os días contados?
 
-A resposta está en entender qué fixo realmente a IA de OpenAI para p
-resentar a solución ao PN--S. Vexamos en que contexto sucedeu:
+A resposta está en entender qué fixo realmente a IA de OpenAI para 
+presentar a solución ao PN--S. Vexamos en que contexto sucedeu:
 
 En 1934, Jean Leray amousou resultados fundamentais sobre as ecuacións 
 de N--S e as solucións débiles. Dende entón, xeracións de matemáticos 
