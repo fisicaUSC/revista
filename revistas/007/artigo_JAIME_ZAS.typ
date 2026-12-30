@@ -1,7 +1,7 @@
 #import("/estilo.typ"): *
 
 #show: Artigo.with(
-  titulo    : [Francis Halzen e o Nobel dos neutrinos cósmicos],  
+  titulo    : [Francis Halzen e o\ Nobel dos neutrinos cósmicos],  
   subtitulo : [Unha historia de ciencia e perseveranza],
   autoria   : [Jaime Álvarez Muñiz e Enrique Zas Arregui],
   tema      : "RECUNCHO DO PROFESORADO"
@@ -24,9 +24,9 @@ Nobel, concibido e impulsado por Halzen, con quen traballamos
 directamente, e feito realidade polo seu extraordinario equipo.
 
 Francis Halzen, de 82 anos, recibiu o galardón o 10 de decembro das mans 
-do rei de Suecia “polas súas contribucións decisivas ao Observatorio de 
+do rei de Suecia "polas súas contribucións decisivas ao Observatorio de 
 Neutrinos IceCube e ao descubrimento de neutrinos de alta enerxía de 
-orixe astrofísica”. Dous días antes ofrecera unha presentación 
+orixe astrofísica". Dous días antes ofrecera unha presentación 
 divulgativa en Estocolmo sobre as súas investigacións e descubrimentos 
 (dispoñible en YouTube). Nesa mesma presentación, o presidente da 
 Academia Sueca de Ciencias mencionou a paixón, a dedicación e a 
