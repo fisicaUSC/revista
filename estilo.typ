@@ -93,16 +93,11 @@
 //
 //%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-// Número da revista. Sae de '--input numero=001'
-#let numero = sys.inputs.at("numero", default: "001")
-
-// Información específica dun número.
-#import("/revistas/" + numero + "/datos_" + numero + ".typ"): informacion_revista
-
 // Información por defecto da revista. Esta información logo sobreescríbese ca
 // info específica de cada número
 #let informacion_por_defecto = (
     artigos           : (),
+    numero            : "001",
     cor_resalte       : "ff0000",
     cor_texto         : "ffffff",
     depuracion_visual : false,
@@ -118,19 +113,17 @@
     twitter           : "momentumusc",
     anteriores        : "https://www.usc.gal/gl/centro/facultade-fisica/revista-estudantil-momentum",
     correo            : "revistafisicaUSC@gmail.com",
+    // :FACER: isto pode dar problemas ao compilar artigos individuais sen especificar participantes
     participantes     : ( "-- SEN POSTOS -- ": ("-- SEN PARTICIPANTES --",),),
     despedida         : "-- SEN DESPEDIDA --",
     agradecementos    : "-- SEN AGRADECEMENTOS --",
 )
 
-// Combinamos a información por defecto ca información específica da revista. O
-// que pasa é que os valores por defecto se sobreescriben cos específicos dun
-// número. Os que non sobreescribamos mantéñense por defecto.
-#let datos = informacion_por_defecto + informacion_revista
-
 // Unha variable global.
 // https://typst.app/docs/reference/introspection/state/
 //
+#let _datos = state("datos", informacion_por_defecto)
+
 // Array que se encherá de dicionarios con info dos artigos, co seu título,
 // autoría e localización. Úsase para xerar o índice, por defecto está baleiro.
 // Ten esta forma:
@@ -185,13 +178,15 @@
 #let estilo_xeral(
     doc
 ) = {
-    set document(
-        title       : "Revista Estudantil Momentum",
-        author      : datos.participantes.values().flatten(),
-        description : "Revista de Física Estudantil e Compostelana",
-        keywords    : ("física","divulgación","galego"),
-        date        : datetime.today()
-    )
+    context {
+        set document(
+            title       : "Revista Estudantil Momentum",
+            author      : _datos.final().participantes.values().flatten(),
+            description : "Revista de Física Estudantil e Compostelana",
+            keywords    : ("física","divulgación","galego"),
+            date        : datetime.today()
+        )
+    }
     set page(paper: "a4")
     set text(
         size      : 11pt,
@@ -210,7 +205,7 @@
     // Mostrar bordos de varias cousas. IMPORTANTE: isto modifica a aliñación
     // dalgunhas cousas (links pasan a ser bloques, todos os parágrafos perden
     // a sangría, entre outros). Sirve so como referencia.
-    if datos.depuracion_visual {
+    context if _datos.final().depuracion_visual {
         show par: eso          => block(stroke: 0.6pt, inset: 0pt, breakable: true, eso)
         show heading: eso      => block(stroke: 0pt, fill: orange.transparentize(50%), inset: 0pt, breakable: true, eso)
         show bibliography: eso => block(stroke: 0pt, fill: green.transparentize(80%), inset: 0pt, breakable: true, eso)
@@ -254,7 +249,7 @@
         x:0,y:0,
         block(
             {
-                text( fill: rgb(datos.cor_resalte), size: 70pt)[*$arrow("M")$*]
+                context text( fill: rgb(_datos.final().cor_resalte), size: 70pt)[*$arrow("M")$*]
                 text(size: 70pt)[*OMENTUM*]
             }
         )
@@ -274,14 +269,14 @@
     // Número e data
     grid.cell(
         x:0, y:2,
-        block(
+        context block(
             inset  : 13pt,
             stroke : 2pt,
-            fill   : rgb(datos.cor_resalte),
+            fill   : rgb(_datos.final().cor_resalte),
             text(
-                fill : rgb(datos.cor_texto),
+                fill : rgb(_datos.final().cor_texto),
                 size : 17pt,
-                mono[Núm.#sys.inputs.at("numero") #h(1fr) #datos.data_mes #datos.data_ano]
+                mono[Núm.#_datos.final().numero #h(1fr) #_datos.final().data_mes #_datos.final().data_ano]
             )
         )
     ),
@@ -294,8 +289,8 @@
             stroke : 2pt,
             {
                 // Se pasamos o nome da portada, usamos esa
-                if datos.imaxe_portada != none {
-                    image(width: 100%, datos.imaxe_portada)
+                context if _datos.final().imaxe_portada != none {
+                    image(width: 100%, _datos.final().imaxe_portada)
                 // Se non, poñemos un fondo por defecto
                 } else {
                     // Un rectángulo
@@ -329,7 +324,7 @@
                     rect(
                         fill   : rgb("#44444499"),
                         stroke : 0.6pt + white.transparentize(70%),
-                        text(fill: white, size : 11pt, sans(datos.comentario_imaxe))
+                        text(fill: white, size : 11pt, context sans(_datos.final().comentario_imaxe))
                     )
                 )
             }
@@ -370,17 +365,17 @@
     set par(first-line-indent: 0pt)
     set page(
         // O rectángulo de cor do lado dereito
-        background : place(
+        background : context place(
             right + top,
-            rect(fill: rgb(datos.cor_resalte).lighten(35%), height: 100%, width: 8cm),
+            rect(fill: rgb(_datos.final().cor_resalte).lighten(35%), height: 100%, width: 8cm),
         ),
         margin: ( top : 20mm, left : 10mm, right : 10mm, bottom : 25mm ),
     )
     // O índice é un grid de 4x3, onde a columna dereita (índice 2) ten
     // participantes, ligazóns, etc.
-    show grid.cell: eso => {
+    show grid.cell: eso => context {
         if eso.x == 2 {
-            set text( fill: rgb(datos.cor_texto))
+            set text( fill: rgb(_datos.final().cor_texto))
             set par(spacing: 0pt)
             eso
         } else { eso }
@@ -441,7 +436,7 @@
                         // Que mostra a ligazón
                         {
                             text(
-                                fill    : rgb(datos.cor_resalte).darken(20%),
+                                fill    : rgb(_datos.final().cor_resalte).darken(20%),
                                 font    : _semi.familia,
                                 stretch : _semi.estiramento,
                                 [
@@ -469,7 +464,7 @@
             size   : 1.5em,
             font   : _sans.familia,
             weight : "black",
-            [#datos.data_dia de #datos.data_mes do #datos.data_ano#v(1em) Núm.#sys.inputs.at("numero")]
+            context [#_datos.final().data_dia de #_datos.final().data_mes do #_datos.final().data_ano#v(1em) Núm.#_datos.final().numero]
         )
     ),
 
@@ -484,11 +479,11 @@
 
             {
                 show text: sans
-                for posto in datos.participantes.keys() {
+                context for posto in _datos.final().participantes.keys() {
                     v(1em)
                     text( size:1.2em, [*#posto*\ ],)
                     v(1em)
-                    for persoa in datos.participantes.at(posto) {
+                    for persoa in _datos.final().participantes.at(posto) {
                         [#persoa\ ]
                     }
                 }
@@ -511,29 +506,29 @@
                 grid(
                     columns:1, rows:2, row-gutter: 7pt,
                     text(size: 20pt, font: _simb.familia)[#h(3pt) ],
-                    link("mailto:" + datos.correo, sans[#datos.correo])
+                    context link("mailto:" + _datos.final().correo, sans[#_datos.final().correo])
                 ),
                 // INSTAGRAM
                 grid(
                     columns:1, rows:2, row-gutter: 7pt,
                     text(size: 20pt, font: _simb.familia)[#h(3pt) ],
-                    link("https://www.instagram.com/" + datos.instagram, sans[@#datos.instagram])
+                    context link("https://www.instagram.com/" + _datos.final().instagram, sans[@#_datos.final().instagram])
                 ),
                 // TWITTER
                 grid(
                     columns:1, rows:2, row-gutter: 7pt,
                     text(size: 20pt, font: _simb.familia)[#h(3pt) 󰕄],
-                    link("https://www.twitter.com/" + datos.twitter, sans[@#datos.twitter])
+                    context link("https://www.twitter.com/" + _datos.final().twitter, sans[@#_datos.final().twitter])
                 ),
                 // INFO GIT
                 grid(
                     columns:1, rows:3, row-gutter: 7pt,
                     text(size: 20pt, font: _simb.familia)[#h(3pt) ],
-                    link(
-                        "https://github.com/" + datos.repositorio,
+                    context link(
+                        "https://github.com/" + _datos.final().repositorio,
                         {
                             set text(size: 0.9em)
-                            mono[#datos.repositorio]
+                            mono[#_datos.final().repositorio]
                         }
                     ),
                     {
@@ -561,19 +556,19 @@
 )
 
 // xera o circuliño unha m dentro, para as cabeceiras
-#let circuliño = circle(
-    fill   : rgb(datos.cor_resalte),
+#let circuliño = context circle(
+    fill   : rgb(_datos.final().cor_resalte),
     radius : 1.4em,
     text(
-        fill : rgb(datos.cor_texto),
+        fill : rgb(_datos.final().cor_texto),
         size : 22pt,
         [$accent(m,arrow)$]
     )
 )
 
 // formatea o tema co estilo correcto, para as cabeceiras
-#let temiña(tema) = text(
-    fill   : rgb(datos.cor_resalte),
+#let temiña(tema) = context text(
+    fill   : rgb(_datos.final().cor_resalte),
     size   : 1.2em,
     font   : _cond.familia,
     stretch: _cond.estiramento,
@@ -644,8 +639,8 @@
             let pax_totais  = counter(page).final().at(0) + 2
             let pax_brancas = calc.rem((4 - calc.rem(pax_totais,4)), 4)
             // contido para os pes, esquerdos e dereitos
-            let pe_esquerdo = [*#numbering("1",pax_actual)*#h(1fr)#text(font:_sans.familia, fill: rgb(datos.cor_resalte), [MOMENTUM])]
-            let pe_dereito  = [#text(font:_sans.familia, fill: rgb(datos.cor_resalte), [MOMENTUM])#h(1fr)*#numbering("1",pax_actual)*]
+            let pe_esquerdo = [*#numbering("1",pax_actual)*#h(1fr)#text(font:_sans.familia, fill: rgb(_datos.final().cor_resalte), [MOMENTUM])]
+            let pe_dereito  = [#text(font:_sans.familia, fill: rgb(_datos.final().cor_resalte), [MOMENTUM])#h(1fr)*#numbering("1",pax_actual)*]
             // facemos as mesmas comprobacións que antes
             if (pax_brancas == 0) or (pax_brancas == 3) {
                 if calc.even(pax_actual) { pe_esquerdo } else { pe_dereito }
@@ -693,7 +688,7 @@
             counter(math.equation).display(at: eso.element.location())
         )
     }
-    show divider: set line(length: 90%, stroke: (paint: rgb(datos.cor_resalte)))
+    show divider: context set line(length: 90%, stroke: (paint: rgb(_datos.final().cor_resalte)))
     show enum: set block(inset: (top: 0.5em, bottom:0.5em))
     show list: set block(inset: (top: 0.5em, bottom:0.5em))
     set enum(indent: 1em)
@@ -738,7 +733,7 @@
                     size: 1.3em,
                     {
                         set par(justify: true, leading:0.3em)
-                        datos.despedida
+                        context _datos.final().despedida
                     }
                 )
             }
@@ -754,7 +749,7 @@
                     size: 1em,
                     {
                         set par(justify: true, leading:0.5em)
-                        datos.agradecementos
+                        context _datos.final().agradecementos
                     }
                 )
             }
@@ -773,11 +768,11 @@
             grid.cell(x:0, y:0, [Edicións anteriores]),
             grid.cell(
                 x: 0, y:1,
-                link(
-                    datos.anteriores,
+                context link(
+                    _datos.final().anteriores,
                     // En caso de dúbidas, mirar o manual en https://zint.org.uk/
                     tiaoma.barcode(
-                        datos.anteriores,
+                        _datos.final().anteriores,
                         "QRCode",
                         options: (
                             option-1 : 4,   // corrección de erros, 1-4
@@ -792,9 +787,9 @@
             grid.cell(x:1, y:0, [WhatsApp]),
             grid.cell(
                 x: 1, y:1,
-                link(
-                    datos.whatsapp,
-                    tiaoma.barcode(datos.whatsapp, "QRCode", options: (option-1: 4, option-2: 8, scale: 1.2))
+                context link(
+                    _datos.final().whatsapp,
+                    tiaoma.barcode(_datos.final().whatsapp, "QRCode", options: (option-1: 4, option-2: 8, scale: 1.2))
                 )
             ),
 
@@ -821,7 +816,12 @@
 }
 
 // Función que xunta todo
-#let crear_revista() = {
+#let crear_revista(
+    datos: (:)
+) = {
+
+    // Actualizamos a variable global cos datos da revista
+    _datos.update(x => x + datos)
 
     // Activamos o estilo xeral, que vai afectar a toda a revista
     show: estilo_xeral
@@ -843,7 +843,7 @@
 
     // Activamos o estilo para os artigos (corpo) e mostrámolos
     {
-        for artigo in datos.artigos { include(artigo) }
+        context for artigo in _datos.final().artigos { include(artigo) }
     }
 
     // Activamos o estilo para a contraportada e creámola
@@ -861,9 +861,26 @@
     afiliacion    : none,                // STRING  Afiliación dos autores
     // :FACER: realmente fai falla esto? Engadimos combrobacións?
     tema        : "-- SEN ESTILO --",  // STRING  Estilo do artigo (divulgación, historia, etc.)
+    datos         : (:),
     artigo
 ) = {
     // :FACER: engadir comprobacións, p.e. assert(type(titulo) == "content")
+
+    // Unha comprobación importante. NON SE PODE, dende a función 'Artigo',
+    // listar os artigos da revista. Ousexa, NON SE PODE facer
+    // '#Artigo.with(..., datos:(artigos: ("...")))'
+    assert(
+        "artigos" not in datos.keys(),
+        message: "\nA función 'Artigo' non acepta o argumento 'datos.artigos'." +
+        "\nSo pode usarse se lle pasamos os datos á función 'crear_revista', aquí non se pode." +
+        "\nQuítalle o 'artigos' e debería furrularche!",
+    )
+
+    // No caso de compilar un artigo manualmente (p.e. dente typst.app ou se
+    // usamos isto no futuro dende Typst Universe), podemos pasar a información
+    // da revista ao estado '_datos'. IMPORTANTE: a pesar de que chamamos a
+    // isto dentro de 'Artigo', estes valores afectan a TODA a revista.
+    _datos.update(x => x + datos)
 
     show: estilo_artigos.with(tema: tema)
 
@@ -876,11 +893,11 @@
             width : 100%,
             {
                 set par(leading: 0.4em)
-                text(
+                context text(
                     size   : 25pt,
-                    fill   : rgb(datos.cor_resalte),
+                    fill   : rgb(_datos.final().cor_resalte),
                     weight : "bold",
-                    context {
+                    {
                         condensada(heading(depth: 1, titulo)) /* Mostrar o título */
                         let posicion = here().position() /* Variable ca posición actual */
                         // Agora actualizamos a lista de artigos engadindo un

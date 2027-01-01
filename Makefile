@@ -57,8 +57,7 @@ OPCIONS_TYPST := \
 	--ignore-system-fonts     \
 	--ignore-embedded-fonts   \
 	--font-path=fontes        \
-	--deps-format=json        \
-	--input numero=$(numero)
+	--deps-format=json
 
 # Información de Git que aparece no índice. Son parámetros que tamén lle
 # pasamos a typst
